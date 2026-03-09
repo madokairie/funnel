@@ -1,7 +1,7 @@
 // ファネルデザインアプリの型定義
 
 // --- 入力条件 ---
-export type Genre = "稼ぐ系" | "非稼ぐ系" | "実店舗" | "UTAGE受講生";
+export type Genre = "稼ぐ系" | "非稼ぐ系";
 
 export type PriceRange = "low" | "mid" | "high";
 
@@ -12,7 +12,7 @@ export type TrafficSource =
   | "ads_meta"
   | "ads_google"
   | "line"
-  | "multiple";
+  | "email";
 
 export type TrustLevel = "low" | "mid" | "high";
 
@@ -20,10 +20,11 @@ export interface ClientConditions {
   genre: Genre;
   subGenre: string;
   priceRange: PriceRange;
-  trafficSource: TrafficSource;
+  trafficSource: TrafficSource[];
   followerCount: number;
   trustLevel: TrustLevel;
   clientName?: string;
+  funnelRequest?: string; // 希望・課題メモ（自由記述）
 }
 
 // --- ファネルパターン ---
@@ -77,6 +78,7 @@ export interface FunnelNode {
   label: string;
   description: string;
   position: { x: number; y: number };
+  comment?: string;
   advice?: StepAdvice;
   config?: Record<string, unknown>;
 }

@@ -16,7 +16,8 @@ import {
   TRUST_LEVEL_LABELS,
 } from "@/data/funnel-patterns";
 
-export function InputForm() {
+export function InputForm({ onShowHistory }: { onShowHistory: () => void }) {
+  const projects = useFunnelStore((s) => s.projects);
   const setConditions = useFunnelStore((s) => s.setConditions);
   const setRecommendations = useFunnelStore((s) => s.setRecommendations);
 
@@ -24,12 +25,13 @@ export function InputForm() {
   const [genre, setGenre] = useState<Genre | "">("");
   const [subGenre, setSubGenre] = useState("");
   const [priceRange, setPriceRange] = useState<PriceRange | "">("");
-  const [trafficSource, setTrafficSource] = useState<TrafficSource | "">("");
+  const [trafficSources, setTrafficSources] = useState<TrafficSource[]>([]);
   const [followerCount, setFollowerCount] = useState("");
   const [trustLevel, setTrustLevel] = useState<TrustLevel | "">("");
+  const [funnelRequest, setFunnelRequest] = useState("");
 
   const isValid =
-    genre && priceRange && trafficSource && trustLevel;
+    genre && priceRange && trafficSources.length > 0 && trustLevel;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,10 +41,11 @@ export function InputForm() {
       genre: genre as Genre,
       subGenre,
       priceRange: priceRange as PriceRange,
-      trafficSource: trafficSource as TrafficSource,
+      trafficSource: trafficSources,
       followerCount: parseInt(followerCount) || 0,
       trustLevel: trustLevel as TrustLevel,
       clientName,
+      funnelRequest: funnelRequest || undefined,
     };
 
     setConditions(conditions);
@@ -57,7 +60,7 @@ export function InputForm() {
           ファネル設計を始める
         </h1>
         <p className="text-base text-slate">
-          クライアントの状況を入力すると、100社分析データに基づいて
+          クライアントの状況を入力すると、
           <br />
           最適なセールスファネルを推薦します
         </p>
@@ -146,14 +149,14 @@ export function InputForm() {
           </div>
         </div>
 
-        {/* 集客元 */}
+        {/* 集客元（複数選択） */}
         <div>
           <label className="mb-1.5 block text-sm font-medium text-primary">
             主な集客元
             <span className="ml-1 text-xs text-accent">*</span>
           </label>
           <p className="mb-2 text-xs text-muted">
-            メインのトラフィックソースを選択してください
+            トラフィックソースを選択してください（複数選択可）
           </p>
           <div className="grid grid-cols-2 gap-2">
             {(
@@ -165,9 +168,15 @@ export function InputForm() {
               <button
                 key={value}
                 type="button"
-                onClick={() => setTrafficSource(value)}
+                onClick={() =>
+                  setTrafficSources((prev) =>
+                    prev.includes(value)
+                      ? prev.filter((s) => s !== value)
+                      : [...prev, value]
+                  )
+                }
                 className={`rounded-lg border px-4 py-3 text-left text-sm transition-all ${
-                  trafficSource === value
+                  trafficSources.includes(value)
                     ? "border-accent bg-accent/5 font-medium text-accent"
                     : "border-subtle bg-white text-primary hover:border-muted"
                 }`}
@@ -181,7 +190,7 @@ export function InputForm() {
         {/* フォロワー数 */}
         <div>
           <label className="mb-1.5 block text-sm font-medium text-primary">
-            フォロワー数 / リスト数
+            フォロワー数 / リスト数（合計）
           </label>
           <p className="mb-2 text-xs text-muted">
             SNSフォロワー数またはLINE登録者数を入力してください
@@ -225,6 +234,24 @@ export function InputForm() {
           </div>
         </div>
 
+        {/* ファネル設計の希望・課題 */}
+        <div>
+          <label className="mb-1.5 block text-sm font-medium text-primary">
+            ファネル設計の希望・課題
+            <span className="ml-1 text-xs text-muted">（任意）</span>
+          </label>
+          <p className="mb-2 text-xs text-muted">
+            ファネルに求めること、クライアントの課題、気になっている点などを自由に記入してください。推薦精度が上がります。
+          </p>
+          <textarea
+            value={funnelRequest}
+            onChange={(e) => setFunnelRequest(e.target.value)}
+            placeholder="例: 不安に思っているユーザーが多いので、動画で事前教育してから個別相談に繋げたい / 自動化を重視したい / LINEの開封率が低いので改善したい"
+            rows={4}
+            className="w-full resize-none rounded-lg border border-subtle bg-white px-4 py-3 text-sm leading-relaxed outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent/20"
+          />
+        </div>
+
         {/* 送信ボタン */}
         <button
           type="submit"
@@ -234,6 +261,17 @@ export function InputForm() {
           最適なファネルを推薦する
         </button>
       </form>
+
+      {projects.length > 0 && (
+        <div className="mt-6 text-center">
+          <button
+            onClick={onShowHistory}
+            className="text-sm text-muted underline hover:text-primary"
+          >
+            過去のデータを見る（{projects.length}件）
+          </button>
+        </div>
+      )}
     </div>
   );
 }

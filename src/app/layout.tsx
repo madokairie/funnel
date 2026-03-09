@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Funnel Designer by Madoka",
   description:
-    "100社分析データに基づくセールスファネル設計ツール。最適なファネル構造を推薦し、プロフェッショナルなPDFレポートを生成します。",
+    "セールスファネル設計ツール。最適なファネル構造を推薦し、プロフェッショナルなPDFレポートを生成します。",
 };
 
 export default function RootLayout({

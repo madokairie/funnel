@@ -95,7 +95,7 @@ export function AdvicePanel({ nodeId }: AdvicePanelProps) {
             {/* ルールベースアドバイス */}
             <div>
               <h4 className="mb-2 text-xs font-semibold text-accent-secondary">
-                定石アドバイス（100社分析 + 理論ベース）
+                定石アドバイス
               </h4>
               <div className="rounded-lg bg-secondary p-3 text-sm leading-relaxed text-primary">
                 {advice.ruleBasedAdvice}

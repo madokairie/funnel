@@ -4,6 +4,7 @@ import { useFunnelStore } from "@/lib/store";
 import { STEP_COLORS } from "@/data/funnel-patterns";
 import type { FunnelNode, FunnelEdge, RecommendationResult } from "@/types/funnel";
 import { generateStepAdvice } from "@/lib/engine/advice";
+import { CaseExamples } from "./CaseExamples";
 
 export function ResultPage() {
   const recommendations = useFunnelStore((s) => s.recommendations);
@@ -62,6 +63,12 @@ export function ResultPage() {
             : "入力条件に最適な"}
           ファネル構造 TOP3
         </p>
+        {conditions?.funnelRequest && (
+          <div className="mx-auto mt-4 max-w-xl rounded-lg bg-accent/5 px-4 py-3 text-left text-sm text-primary">
+            <span className="font-medium text-accent">希望・課題: </span>
+            {conditions.funnelRequest}
+          </div>
+        )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -140,6 +147,9 @@ export function ResultPage() {
                 ))}
               </div>
             )}
+
+            {/* 導入事例 */}
+            <CaseExamples examples={result.examples} />
 
             {/* 実績 */}
             <div className="mb-4 rounded-lg bg-secondary p-3">

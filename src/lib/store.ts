@@ -32,10 +32,16 @@ interface FunnelStore {
   selectPattern: (patternId: FunnelPatternId) => void;
   setNodes: (nodes: FunnelNode[]) => void;
   setEdges: (edges: FunnelEdge[]) => void;
+  addNode: (node: FunnelNode) => void;
+  insertNodeAt: (index: number, node: FunnelNode) => void;
+  moveNode: (fromIndex: number, toIndex: number) => void;
+  deleteNode: (nodeId: string) => void;
+  updateNodeComment: (nodeId: string, comment: string) => void;
   updateAdvice: (nodeId: string, advice: Partial<StepAdvice>) => void;
   selectNode: (nodeId: string | null) => void;
   saveProject: () => void;
   loadProject: (projectId: string) => void;
+  deleteProject: (projectId: string) => void;
   reset: () => void;
 }
 
@@ -65,6 +71,87 @@ export const useFunnelStore = create<FunnelStore>()(
       setNodes: (nodes) => set({ nodes }),
 
       setEdges: (edges) => set({ edges }),
+
+      addNode: (node) =>
+        set((state) => ({
+          nodes: [...state.nodes, node],
+          edges:
+            state.nodes.length > 0
+              ? [
+                  ...state.edges,
+                  {
+                    id: `e-${state.nodes[state.nodes.length - 1].id}-${node.id}`,
+                    source: state.nodes[state.nodes.length - 1].id,
+                    target: node.id,
+                  },
+                ]
+              : state.edges,
+        })),
+
+      insertNodeAt: (index, node) =>
+        set((state) => {
+          const newNodes = [...state.nodes];
+          newNodes.splice(index, 0, node);
+          // エッジを順序から再生成
+          const newEdges = newNodes.slice(0, -1).map((n, i) => ({
+            id: `e-${n.id}-${newNodes[i + 1].id}`,
+            source: n.id,
+            target: newNodes[i + 1].id,
+          }));
+          return { nodes: newNodes, edges: newEdges };
+        }),
+
+      moveNode: (fromIndex, toIndex) =>
+        set((state) => {
+          const newNodes = [...state.nodes];
+          const [moved] = newNodes.splice(fromIndex, 1);
+          newNodes.splice(toIndex, 0, moved);
+          // エッジを順序から再生成
+          const newEdges = newNodes.slice(0, -1).map((n, i) => ({
+            id: `e-${n.id}-${newNodes[i + 1].id}`,
+            source: n.id,
+            target: newNodes[i + 1].id,
+          }));
+          return { nodes: newNodes, edges: newEdges };
+        }),
+
+      deleteNode: (nodeId) =>
+        set((state) => {
+          // このノードに接続しているエッジを見つける
+          const incomingEdges = state.edges.filter((e) => e.target === nodeId);
+          const outgoingEdges = state.edges.filter((e) => e.source === nodeId);
+
+          // 削除したノードの前後を繋ぎ直す
+          const reconnectedEdges: FunnelEdge[] = [];
+          for (const incoming of incomingEdges) {
+            for (const outgoing of outgoingEdges) {
+              reconnectedEdges.push({
+                id: `e-${incoming.source}-${outgoing.target}`,
+                source: incoming.source,
+                target: outgoing.target,
+              });
+            }
+          }
+
+          // 関連エッジを削除し、再接続エッジを追加
+          const remainingEdges = state.edges.filter(
+            (e) => e.source !== nodeId && e.target !== nodeId
+          );
+
+          return {
+            nodes: state.nodes.filter((n) => n.id !== nodeId),
+            edges: [...remainingEdges, ...reconnectedEdges],
+            selectedNodeId:
+              state.selectedNodeId === nodeId ? null : state.selectedNodeId,
+          };
+        }),
+
+      updateNodeComment: (nodeId, comment) =>
+        set((state) => ({
+          nodes: state.nodes.map((n) =>
+            n.id === nodeId ? { ...n, comment } : n
+          ),
+        })),
 
       updateAdvice: (nodeId, adviceUpdate) =>
         set((state) => ({
@@ -106,6 +193,14 @@ export const useFunnelStore = create<FunnelStore>()(
             ...s.projects.filter((p) => p.id !== projectId),
             project,
           ],
+        }));
+      },
+
+      deleteProject: (projectId) => {
+        set((s) => ({
+          projects: s.projects.filter((p) => p.id !== projectId),
+          currentProjectId:
+            s.currentProjectId === projectId ? null : s.currentProjectId,
         }));
       },
 

@@ -32,7 +32,7 @@ export const FUNNEL_PATTERNS: FunnelPattern[] = [
     bestFor: {
       priceRange: ["high"],
       trafficSource: ["ads_meta", "ads_google", "x_twitter", "youtube"],
-      genre: ["稼ぐ系", "非稼ぐ系", "UTAGE受講生"],
+      genre: ["稼ぐ系", "非稼ぐ系"],
       trustLevel: ["mid", "high"],
     },
     steps: [
@@ -56,7 +56,7 @@ export const FUNNEL_PATTERNS: FunnelPattern[] = [
     bestFor: {
       priceRange: ["mid", "high"],
       trafficSource: ["x_twitter", "youtube", "instagram", "line"],
-      genre: ["稼ぐ系", "非稼ぐ系", "UTAGE受講生"],
+      genre: ["稼ぐ系", "非稼ぐ系"],
       trustLevel: ["low", "mid", "high"],
     },
     steps: [
@@ -102,7 +102,7 @@ export const FUNNEL_PATTERNS: FunnelPattern[] = [
     bestFor: {
       priceRange: ["low", "mid"],
       trafficSource: ["instagram", "x_twitter", "line"],
-      genre: ["非稼ぐ系", "実店舗"],
+      genre: ["非稼ぐ系"],
       trustLevel: ["low", "mid"],
     },
     steps: [
@@ -148,7 +148,7 @@ export const FUNNEL_PATTERNS: FunnelPattern[] = [
     bestFor: {
       priceRange: ["mid", "high"],
       trafficSource: ["ads_meta", "x_twitter", "youtube"],
-      genre: ["稼ぐ系", "非稼ぐ系", "UTAGE受講生"],
+      genre: ["稼ぐ系", "非稼ぐ系"],
       trustLevel: ["mid", "high"],
     },
     steps: [
@@ -171,7 +171,7 @@ export const FUNNEL_PATTERNS: FunnelPattern[] = [
     bestFor: {
       priceRange: ["low", "mid"],
       trafficSource: ["instagram", "x_twitter", "line"],
-      genre: ["非稼ぐ系", "実店舗", "UTAGE受講生"],
+      genre: ["非稼ぐ系"],
       trustLevel: ["mid", "high"],
     },
     steps: [
@@ -193,7 +193,7 @@ export const FUNNEL_PATTERNS: FunnelPattern[] = [
       "広告＋SNSの複数チャネルを統合する最上位ファネル。大型ローンチや高額商品に。",
     bestFor: {
       priceRange: ["high"],
-      trafficSource: ["multiple"],
+      trafficSource: ["ads_meta", "ads_google", "x_twitter", "youtube", "instagram"],
       genre: ["稼ぐ系"],
       trustLevel: ["high"],
     },
@@ -233,14 +233,12 @@ export const TRAFFIC_SOURCE_LABELS: Record<string, string> = {
   ads_meta: "広告 (Meta)",
   ads_google: "広告 (Google)",
   line: "LINE",
-  multiple: "複合（複数チャネル）",
+  email: "メルマガ",
 };
 
 export const GENRE_LABELS: Record<string, string> = {
   稼ぐ系: "稼ぐ系（ビジネス・副業・投資）",
   非稼ぐ系: "非稼ぐ系（美容・健康・恋愛・スピリチュアル等）",
-  実店舗: "実店舗系",
-  UTAGE受講生: "UTAGE受講生",
 };
 
 export const TRUST_LEVEL_LABELS: Record<string, string> = {
