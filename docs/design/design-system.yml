@@ -1,0 +1,336 @@
+version: "1.0.0"
+generated_at: "2026-03-09T12:00:00Z"
+source: "docs/requirements/design-requirements.md"
+
+# ============================================================
+# Funnel Design App - Design System
+# ============================================================
+
+aesthetic:
+  direction: professional-sophisticated
+  mood: trustworthy-intelligent
+  differentiation: >
+    マーケティングツールなのに、使っていて心地よい。
+    データの知性を感じさせつつ、人間的な温かみを持つ。
+    ファネルの流れが「スリッパリースライド」のように滑らかに見えるUI。
+  references:
+    - name: Notion
+      reason: クリーンでミニマル、でも温かみのあるUI
+    - name: Linear
+      reason: 開発ツールの洗練さ + 高速感
+    - name: Figma
+      reason: コラボレーティブなビルダーUI
+    - name: Stripe
+      reason: データビジュアライゼーションの美しさ
+
+# ============================================================
+# Colors
+# ============================================================
+
+colors:
+  primary: "#1a1f36"
+  secondary: "#f7f5f2"
+  accent: "#e8725c"
+  accent_secondary: "#4a9ba5"
+  accent_tertiary: "#c9a84c"
+  muted: "#b8b0a3"
+  subtle: "#ede9e1"
+  background:
+    light: "#faf8f5"
+    dark: "#151820"
+  text:
+    primary: "#1a1f36"
+    secondary: "#6b7280"
+
+# ============================================================
+# Dark Mode Colors
+# ============================================================
+
+dark_mode:
+  enabled: true
+  default: system
+  toggle: header
+  colors:
+    background: "#151820"
+    card: "#1e2330"
+    text:
+      primary: "#e5e7eb"
+      secondary: "#9ca3af"
+    border: "#2d3548"
+    accent: "#e8725c"
+    accent_secondary: "#5cb8c4"
+    accent_tertiary: "#d4b85c"
+    muted: "#6b7280"
+    subtle: "#252b3b"
+
+# ============================================================
+# Funnel Step Colors
+# ============================================================
+
+funnel_colors:
+  shukyaku:
+    name: 集客
+    color: "#4a9ba5"
+    meaning: 広がり・認知
+    node_bg_light: "#edf7f8"
+    node_bg_dark: "#1a2e30"
+  kyouiku:
+    name: 教育
+    color: "#5b6abf"
+    meaning: 深まり・学び
+    node_bg_light: "#eef0f9"
+    node_bg_dark: "#1e2235"
+  senbetsu:
+    name: 選別
+    color: "#d4913a"
+    meaning: フィルタリング
+    node_bg_light: "#faf3e8"
+    node_bg_dark: "#2e2518"
+  sales:
+    name: セールス
+    color: "#e8725c"
+    meaning: 行動・決断
+    node_bg_light: "#fdf0ed"
+    node_bg_dark: "#2e1e1a"
+  seiyaku:
+    name: 成約
+    color: "#c9a84c"
+    meaning: 成功・達成
+    node_bg_light: "#f9f5e8"
+    node_bg_dark: "#2a2618"
+  follow:
+    name: フォロー
+    color: "#6b9b76"
+    meaning: 育成・成長
+    node_bg_light: "#eff6f1"
+    node_bg_dark: "#1a2e20"
+
+# ============================================================
+# Typography
+# ============================================================
+
+typography:
+  heading:
+    japanese:
+      family: "Noto Sans JP"
+      fallback: "'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif"
+      weights: [600, 700]
+    english:
+      family: "Poppins"
+      fallback: "'Helvetica Neue', sans-serif"
+      weights: [600, 700]
+    sizes:
+      h1: "2.5rem"
+      h2: "2rem"
+      h3: "1.5rem"
+      h4: "1.25rem"
+  body:
+    japanese:
+      family: "Noto Sans JP"
+      fallback: "'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif"
+      weights: [400, 500]
+    english:
+      family: "Lora"
+      fallback: "Georgia, serif"
+      weights: [400, 500]
+    sizes:
+      regular: "1rem"
+      large: "1.125rem"
+      small: "0.875rem"
+  data:
+    family: "JetBrains Mono"
+    fallback: "'Fira Code', 'Source Code Pro', monospace"
+    weights: [400]
+    features: "tabular-nums"
+  ui:
+    family: "Noto Sans JP"
+    fallback: "'Hiragino Kaku Gothic ProN', sans-serif"
+    weights: [400, 500]
+    size: "0.875rem"
+  anti_patterns:
+    - "Inter"
+    - "Roboto"
+    - "Arial"
+
+# ============================================================
+# Spacing
+# ============================================================
+
+spacing:
+  unit: "8px"
+  scale:
+    xs: "4px"
+    sm: "8px"
+    md: "16px"
+    lg: "24px"
+    xl: "32px"
+    2xl: "48px"
+    3xl: "64px"
+
+# ============================================================
+# Borders
+# ============================================================
+
+borders:
+  radius:
+    none: "0"
+    sm: "4px"
+    md: "8px"
+    lg: "12px"
+    xl: "16px"
+    full: "9999px"
+  width:
+    thin: "1px"
+    medium: "2px"
+    thick: "4px"
+
+# ============================================================
+# Shadows
+# ============================================================
+
+shadows:
+  sm: "0 1px 2px rgba(0, 0, 0, 0.05)"
+  md: "0 4px 6px rgba(0, 0, 0, 0.07)"
+  lg: "0 10px 15px rgba(0, 0, 0, 0.08)"
+  xl: "0 20px 25px rgba(0, 0, 0, 0.1)"
+  card_hover: "0 8px 20px rgba(0, 0, 0, 0.1)"
+
+# ============================================================
+# Components
+# ============================================================
+
+components:
+  library: "shadcn/ui"
+  styling: "tailwind"
+  tailwind_version: "4"
+  animation: "motion/react"
+  icons: "lucide-react"
+  builder: "react-flow"
+  class_utility: "cn()"
+  variant_pattern: "cva"
+  primitives: "radix-ui"
+
+# ============================================================
+# Funnel Builder Components
+# ============================================================
+
+funnel_components:
+  - name: FunnelNode
+    description: ファネルステップのカスタムノード
+  - name: FunnelEdge
+    description: ステップ間の接続線（コンバージョン率表示付き）
+  - name: NodePanel
+    description: ノードの詳細設定・アドバイスパネル
+  - name: ToolPalette
+    description: ドラッグ&ドロップ用のノードパレット
+  - name: MiniMap
+    description: ファネル全体のミニマップ
+
+# ============================================================
+# Responsive
+# ============================================================
+
+responsive:
+  mobile_first: false
+  strategy: desktop-first
+  rationale: ファネルビルダーはPC操作が主
+  breakpoints:
+    sm: "640px"
+    md: "768px"
+    lg: "1024px"
+    xl: "1280px"
+    2xl: "1536px"
+  device_support:
+    desktop: フル機能
+    tablet: 閲覧・PDF確認・簡易編集
+    mobile: PDF閲覧・プロジェクト一覧・条件入力
+
+# ============================================================
+# Motion
+# ============================================================
+
+motion:
+  page_transition:
+    type: fade-in
+    duration: "150ms"
+    easing: ease-out
+  panel_toggle:
+    type: slide
+    duration: "200ms"
+    easing: ease-in-out
+  node_select:
+    type: scale
+    value: 1.02
+    duration: "100ms"
+  node_add:
+    type: fade-scale
+    from: 0.9
+    to: 1.0
+    duration: "200ms"
+  button_hover:
+    duration: "100ms"
+  card_hover:
+    translate_y: "-2px"
+    duration: "150ms"
+  toast:
+    type: slide-in-right
+    duration: "200ms"
+  constraints:
+    max_duration: "200ms"
+    allowed_properties:
+      - transform
+      - opacity
+    max_blur: "12px"
+    layout_animation: false
+    prefers_reduced_motion: true
+
+# ============================================================
+# Quality
+# ============================================================
+
+quality:
+  lighthouse:
+    performance: 90
+    accessibility: 100
+    best_practices: 100
+    seo: 100
+  core_web_vitals:
+    fcp: "< 1.8s"
+    lcp: "< 2.5s"
+    cls: "< 0.1"
+  wcag_level: "AA"
+  contrast_ratio: "4.5:1"
+  touch_target: "44px"
+  keyboard_navigation: true
+  screen_reader: true
+  dark_mode: true
+
+# ============================================================
+# PDF Output
+# ============================================================
+
+pdf:
+  paper: A4
+  orientation: portrait
+  font: "Noto Sans JP"
+  brand_colors: true
+  header: logo + page_number
+  footer: "Designed by Madoka | Funnel Designer"
+  funnel_export: svg
+
+# ============================================================
+# Anti-Patterns (NEVER use)
+# ============================================================
+
+anti_patterns:
+  fonts:
+    - "Inter"
+    - "Roboto"
+    - "Arial"
+  visual:
+    - "紫グラデーション on 白背景"
+    - "過剰なドロップシャドウ"
+    - "グロー効果"
+    - "AIっぽい ネオン/サイバー系デザイン"
+  layout:
+    - "予測可能なダッシュボードレイアウト"

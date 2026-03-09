@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1a1f36;
+  --color-secondary: #f7f5f2;
+  --color-accent: #e8725c;
+  --color-accent-secondary: #4a9ba5;
+  --color-accent-tertiary: #c9a84c;
+  --color-muted: #b8b0a3;
+  --color-subtle: #ede9e1;
+  --color-background: #faf8f5;
+  --color-background-dark: #151820;
+  --color-ink: #1a1f36;
+  --color-slate: #6b7280;
+
+  /* ファネルステップカラー */
+  --color-step-attract: #4a9ba5;
+  --color-step-educate: #5b6abf;
+  --color-step-filter: #d4913a;
+  --color-step-sales: #e8725c;
+  --color-step-close: #c9a84c;
+  --color-step-follow: #6b9b76;
+
+  --font-heading: "Poppins", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-background);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}

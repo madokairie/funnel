@@ -1,0 +1,88 @@
+# CCAGI SDK Project Configuration
+# Generated: 2026-03-09
+
+project:
+  name: funnel-designer
+  display_name: "Funnel Designer by Madoka"
+  description: "100社分析データに基づくセールスファネル設計・PDF出力Webアプリ"
+  version: "0.1.0"
+  language: ja
+
+# ドメイン設定
+domain:
+  dev_subdomain: funnel-dev.aidreams-factory.com
+  prod_subdomain: funnel.aidreams-factory.com
+  hosted_zone: aidreams-factory.com
+  route53_account: "607520774686"
+
+# CC-Auth設定
+cc_auth:
+  dev:
+    account: "805673386383"
+    user_pool_id: ap-northeast-1_lSPtvbFS7
+    client_id: 5nm9g294deq3r8dl8qkq33eohp
+    callback_urls:
+      - http://localhost:3000/
+      - http://localhost:3000/auth/callback
+      - https://funnel-dev.aidreams-factory.com/
+      - https://funnel-dev.aidreams-factory.com/auth/callback
+    logout_urls:
+      - http://localhost:3000/
+      - http://localhost:3000/login
+      - https://funnel-dev.aidreams-factory.com/
+      - https://funnel-dev.aidreams-factory.com/login
+  prod:
+    account: "661103479219"
+    user_pool_id: ap-northeast-1_z76s7mTve
+    client_id: 6qpglrhtneplr9jvfcq4jpnr7r
+    callback_urls:
+      - https://funnel.aidreams-factory.com/
+      - https://funnel.aidreams-factory.com/auth/callback
+    logout_urls:
+      - https://funnel.aidreams-factory.com/
+      - https://funnel.aidreams-factory.com/login
+
+# 技術スタック
+tech_stack:
+  framework: next.js
+  version: "15"
+  language: typescript
+  styling: tailwind
+  ui_library: shadcn/ui
+  animation: motion/react
+  funnel_builder: react-flow
+  pdf: react-pdf/renderer
+  ai: claude-api
+  state: zustand
+
+# CoordinatorAgent設定
+coordinator_agent:
+  max_parallel_tasks: 3
+
+# Phase管理
+phases:
+  current: 1
+  completed: []
+
+# SSOT設定
+ssot:
+  issue_number: 1
+  created_at: "2026-03-09"
+
+# Phase Issue
+phase_issues:
+  phase1: 2
+
+# Initiative設定
+initiatives:
+  auto_create: true
+  project_name: null
+  map:
+    INI-FUNNEL-INPUT: 3
+    INI-FUNNEL-ENGINE: 4
+    INI-FUNNEL-BUILDER: 5
+    INI-FUNNEL-ADVICE: 6
+    INI-FUNNEL-PDF: 7
+    INI-FUNNEL-DB: 8
+    INI-FUNNEL-PROJECT: 9
+    INI-FUNNEL-LADDER: 10
