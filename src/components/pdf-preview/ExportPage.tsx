@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { useFunnelStore } from "@/lib/store";
 import { generatePdfHtml, downloadPdf } from "@/lib/pdf/generator";
 import { FUNNEL_PATTERNS, STEP_COLORS, GENRE_LABELS, PRICE_RANGE_LABELS, TRAFFIC_SOURCE_LABELS, TRUST_LEVEL_LABELS } from "@/data/funnel-patterns";
+import type { UtageExportResult } from "@/types/utage";
 
 export function ExportPage() {
   const conditions = useFunnelStore((s) => s.conditions);
@@ -14,6 +16,10 @@ export function ExportPage() {
   const selectNode = useFunnelStore((s) => s.selectNode);
   const saveProject = useFunnelStore((s) => s.saveProject);
   const reset = useFunnelStore((s) => s.reset);
+
+  const [utageExporting, setUtageExporting] = useState(false);
+  const [utageResult, setUtageResult] = useState<UtageExportResult | null>(null);
+  const [utageError, setUtageError] = useState<string | null>(null);
 
   if (!conditions || !selectedPatternId) return null;
 
@@ -60,6 +66,42 @@ export function ExportPage() {
   const handleReset = () => {
     if (window.confirm("現在のプロジェクトをリセットして新規作成しますか？\n保存済みのプロジェクトは残ります。")) {
       reset();
+    }
+  };
+
+  const handleUtageExport = async () => {
+    if (!conditions || !pattern) return;
+    setUtageExporting(true);
+    setUtageError(null);
+    setUtageResult(null);
+
+    try {
+      const res = await fetch("/api/utage/export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          projectName: conditions.clientName || "ファネル",
+          conditions,
+          patternName: pattern.name,
+          matchScore: recommendation.matchScore,
+          nodes,
+          advices,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        setUtageError(data.error || "UTAGEへのエクスポートに失敗しました");
+        return;
+      }
+
+      setUtageResult(data);
+      saveProject();
+    } catch {
+      setUtageError("ネットワークエラーが発生しました。接続を確認してください。");
+    } finally {
+      setUtageExporting(false);
     }
   };
 
@@ -278,6 +320,75 @@ export function ExportPage() {
             );
           })}
         </div>
+      </div>
+
+      {/* UTAGE連携セクション */}
+      <div className="mb-8 rounded-xl border border-subtle bg-white p-6">
+        <div className="flex items-center gap-2 mb-4">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 text-xs font-bold text-white">
+            U
+          </div>
+          <h2 className="text-lg font-bold text-primary">UTAGE連携</h2>
+        </div>
+
+        <p className="mb-4 text-sm text-slate">
+          設計したファネルをUTAGEに自動作成します。各ステップがUTAGEのファネルページとして生成されます。
+        </p>
+
+        {utageResult ? (
+          <div className="rounded-lg border border-green-200 bg-green-50 p-4">
+            <p className="mb-2 text-sm font-semibold text-green-800">
+              UTAGEにエクスポートしました
+            </p>
+            <p className="mb-3 text-xs text-green-700">
+              ファネル名: {utageResult.funnelName}（{utageResult.steps.length}ステップ）
+            </p>
+            <div className="space-y-1.5 max-h-48 overflow-y-auto">
+              {utageResult.steps.map((step, i) => (
+                <div
+                  key={step.stepId}
+                  className="flex items-center justify-between rounded bg-white/70 px-3 py-1.5 text-xs"
+                >
+                  <span className="text-green-800">{step.stepName}</span>
+                  {step.stepUrl && (
+                    <a
+                      href={step.stepUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:underline"
+                    >
+                      開く →
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <button
+            onClick={handleUtageExport}
+            disabled={utageExporting}
+            className="w-full rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:from-blue-600 hover:to-indigo-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {utageExporting ? (
+              <span className="flex items-center justify-center gap-2">
+                <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                </svg>
+                UTAGEにエクスポート中...
+              </span>
+            ) : (
+              "UTAGEにファネルを作成"
+            )}
+          </button>
+        )}
+
+        {utageError && (
+          <div className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3">
+            <p className="text-xs text-red-700">{utageError}</p>
+          </div>
+        )}
       </div>
 
       {/* アクションボタン */}
