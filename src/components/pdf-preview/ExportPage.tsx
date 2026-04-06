@@ -344,7 +344,7 @@ export function ExportPage() {
               ファネル名: {utageResult.funnelName}（{utageResult.steps.length}ステップ）
             </p>
             <div className="space-y-1.5 max-h-48 overflow-y-auto">
-              {utageResult.steps.map((step, i) => (
+              {utageResult.steps.map((step) => (
                 <div
                   key={step.stepId}
                   className="flex items-center justify-between rounded bg-white/70 px-3 py-1.5 text-xs"
